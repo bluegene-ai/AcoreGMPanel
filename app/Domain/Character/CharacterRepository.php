@@ -188,6 +188,41 @@ class CharacterRepository extends MultiServerRepository
         return (int) $max;
     }
 
+    /**
+     * 角色是否启用了挑战模式（mod-challenge-modes）。
+     * 标记存于 character_settings，source='mod-challenge-modes'，data 为空格分隔的开关序列：
+     * 索引 0..7 对应 8 种挑战，索引 8 为 HARDCORE_DEAD；任一非 0 即视为挑战模式角色。
+     */
+    public function hasActiveChallengeMode(int $guid): bool
+    {
+        if ($guid <= 0) {
+            return false;
+        }
+
+        $pdo = $this->characters();
+        $st = $pdo->prepare("SELECT data FROM character_settings WHERE guid = :guid AND source = 'mod-challenge-modes' LIMIT 1");
+        $st->execute([':guid' => $guid]);
+        $data = $st->fetchColumn();
+        if ($data === false || $data === null) {
+            return false;
+        }
+
+        $tokens = array_values(array_filter(
+            explode(' ', trim((string) $data)),
+            static fn (string $token): bool => $token !== ''
+        ));
+        foreach ($tokens as $index => $token) {
+            if ($index > 8) {
+                break;
+            }
+            if ((int) $token !== 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function inventory(int $guid): array
     {
         $pdo = $this->characters();

@@ -199,6 +199,10 @@ class CharacterBoostService
      */
     private function resolveGuard(int $realmId, array $summary, ?int $templateId, ?int $targetLevel): array
     {
+        if ($this->characters->hasActiveChallengeMode((int) ($summary['guid'] ?? 0))) {
+            throw new CharacterBoostGuardException('挑战模式角色不能使用直升服务。');
+        }
+
         $previousLevel = (int) ($summary['level'] ?? 0);
 
         $template = null;
