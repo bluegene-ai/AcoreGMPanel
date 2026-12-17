@@ -144,6 +144,7 @@ return [
         'reset_spells' => 'Reset spells',
         'reset_cooldowns' => 'Reset cooldowns',
         'rename_flag' => 'Rename flag',
+        'trajectory_load_failed' => 'Trajectory report failed',
       ],
     ],
     'character_boost' => [

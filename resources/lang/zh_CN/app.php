@@ -14,6 +14,7 @@ return array (
     'home' => '首页',
     'account' => '账号',
     'character' => '角色',
+    'character_trajectory' => '角色轨迹',
     'character_boost' => '直升',
     'raf' => '招募管理',
     'boss' => 'Boss 活动',

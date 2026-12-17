@@ -11,6 +11,7 @@ include dirname(__DIR__) . '/components/page_header.php';
 $characterShowCapabilities = is_array($__pageCapabilities ?? null)
   ? $__pageCapabilities
   : [
+    'trajectory' => $__can('characters.trajectory'),
     'boost' => $__can('boost.apply'),
     'boost_templates' => $__can('boost.templates'),
     'boost_codes' => $__can('boost.codes'),
@@ -105,6 +106,9 @@ $reputationStandingLabel = static function (int $standing): string {
     <?php endif; ?>
     <?php if($showSendUrl !== ''): ?>
       <a class="btn outline btn-sm" href="<?= htmlspecialchars($showSendUrl) ?>"><?= htmlspecialchars(__('app.character.show.send_to_character')) ?></a>
+    <?php endif; ?>
+    <?php if(!empty($characterShowCapabilities['trajectory']) && (int)($summary['guid'] ?? 0) > 0): ?>
+      <a class="btn outline btn-sm" href="<?= htmlspecialchars(url_with_server('/character-trajectory?guid=' . (int)$summary['guid'])) ?>"><?= htmlspecialchars(__('app.character.trajectory.page_title')) ?></a>
     <?php endif; ?>
   </div>
 

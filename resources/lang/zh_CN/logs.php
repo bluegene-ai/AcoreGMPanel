@@ -148,6 +148,7 @@ return [
         'reset_spells' => '重置技能',
         'reset_cooldowns' => '重置冷却',
         'rename_flag' => '标记改名',
+        'trajectory_load_failed' => '角色轨迹报告生成失败',
       ],
     ],
     'character_boost' => [

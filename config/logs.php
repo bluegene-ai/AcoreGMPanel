@@ -105,6 +105,7 @@ return [
                 'reset_spells' => 'lang:app.logs.catalog.character.actions.reset_spells',
                 'reset_cooldowns' => 'lang:app.logs.catalog.character.actions.reset_cooldowns',
                 'rename_flag' => 'lang:app.logs.catalog.character.actions.rename_flag',
+                'trajectory_load_failed' => 'lang:app.logs.catalog.character.actions.trajectory_load_failed',
             ],
         ],
         'character_boost' => [

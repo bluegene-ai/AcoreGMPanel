@@ -19,9 +19,9 @@ class Auth
         if (!self::check())
             return [];
 
-        $caps = $_SESSION['panel_capabilities'] ?? Config::get('auth.admin.capabilities', ['*']);
+        $caps = $_SESSION['panel_capabilities'] ?? null;
         if (!is_array($caps) || $caps === [])
-            return ['*'];
+            return [];
 
         $normalized = [];
         foreach ($caps as $capability) {
@@ -35,7 +35,7 @@ class Auth
             $normalized[] = $capability;
         }
 
-        return $normalized ?: ['*'];
+        return $normalized;
     }
 
     public static function can(string $capability): bool
@@ -103,9 +103,9 @@ class Auth
 
     private static function capabilitiesFromConfig(array $cfg): array
     {
-        $caps = $cfg['capabilities'] ?? ['*'];
+        $caps = $cfg['capabilities'] ?? [];
         if (!is_array($caps) || $caps === [])
-            return ['*'];
+            return [];
 
         $normalized = [];
         foreach ($caps as $capability) {
@@ -119,7 +119,7 @@ class Auth
             $normalized[] = $capability;
         }
 
-        return $normalized ?: ['*'];
+        return $normalized;
     }
 }
 

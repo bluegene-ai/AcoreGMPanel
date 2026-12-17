@@ -14,6 +14,7 @@ return array (
     'home' => 'Home',
     'account' => 'Accounts',
     'character' => 'Characters',
+    'character_trajectory' => 'Character Trajectory',
     'character_boost' => 'Boost',
     'raf' => 'Recruits',
     'boss' => 'Boss Activity',

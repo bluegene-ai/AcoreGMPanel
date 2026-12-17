@@ -73,6 +73,7 @@ final class PageMetadata
                 'breadcrumbs' => self::moduleBreadcrumbs('app.character.index.title', '/character'),
             ],
             'character.show' => self::characterShowMetadata($data),
+            'character.trajectory' => self::characterTrajectoryMetadata($data),
             'item.index' => [
                 'title' => Lang::get('app.item.page_title'),
                 'breadcrumbs' => self::moduleBreadcrumbs('app.item.page_title', '/item'),
@@ -170,6 +171,21 @@ final class PageMetadata
         return [
             self::crumb(Lang::get('app.nav.home'), '/'),
             self::crumb(Lang::get($labelKey), $path),
+        ];
+    }
+
+    private static function characterTrajectoryMetadata(array $data): array
+    {
+        $guids = is_array($data['requested_guids'] ?? null) ? $data['requested_guids'] : [];
+        $suffix = $guids !== [] ? ' · ' . implode(', ', array_map('intval', $guids)) : '';
+
+        return [
+            'title' => Lang::get('app.character.trajectory.page_title') . $suffix,
+            'breadcrumbs' => [
+                self::crumb(Lang::get('app.nav.home'), '/'),
+                self::crumb(Lang::get('app.character.index.title'), '/character'),
+                self::crumb(Lang::get('app.character.trajectory.page_title')),
+            ],
         ];
     }
 

@@ -147,6 +147,7 @@ class CharacterController extends Controller
             return $this->pageView('character.show',[ 'summary'=>null, 'inventory'=>[], 'error'=>Lang::get('app.common.errors.not_found'), 'guid'=>$guid ], [
                 'capabilities' => [
                     'details' => 'characters.details',
+                    'trajectory' => 'characters.trajectory',
                     'ban' => 'characters.ban',
                     'delete' => 'characters.delete',
                     'level' => 'characters.level',
@@ -195,6 +196,7 @@ class CharacterController extends Controller
         ], [
             'capabilities' => [
                 'details' => 'characters.details',
+                'trajectory' => 'characters.trajectory',
                 'ban' => 'characters.ban',
                 'delete' => 'characters.delete',
                 'level' => 'characters.level',

@@ -15,6 +15,7 @@ final class ModuleAssets
 
     private const VIEW_MODULES = [
         'account.' => 'account',
+        'character.trajectory' => 'character_trajectory',
         'aegis.' => 'aegis',
         'boss.' => 'boss',
         'character.' => 'character',
@@ -61,6 +62,13 @@ final class ModuleAssets
             'label' => 'app.nav.character',
             'activePrefixes' => ['/character'],
             'capability' => 'characters.list',
+            'group' => 'app.nav_group.players',
+        ],
+        [
+            'path' => '/character-trajectory',
+            'label' => 'app.nav.character_trajectory',
+            'activePrefixes' => ['/character-trajectory'],
+            'capability' => 'characters.trajectory',
             'group' => 'app.nav_group.players',
         ],
         [
@@ -183,6 +191,7 @@ final class ModuleAssets
         'aegis' => ['aegis'],
         'boss' => ['boss'],
         'character' => ['character', 'item_inventory'],
+        'character_trajectory' => ['character_trajectory'],
         'character_boost' => ['character_boost'],
         'creature' => ['editor_common', 'creature'],
         'item' => ['editor_common', 'item'],
@@ -204,6 +213,7 @@ final class ModuleAssets
         'aegis' => ['aegis'],
         'boss' => ['boss'],
         'character' => ['character', 'item_inventory'],
+        'character_trajectory' => [],
         'character_boost' => ['character_boost'],
         'creature' => ['creature'],
         'item' => ['item', 'bitmask'],

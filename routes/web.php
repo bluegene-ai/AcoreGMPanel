@@ -12,6 +12,7 @@ use Acme\Panel\Http\Controllers\Aegis\AegisController;
 use Acme\Panel\Http\Controllers\Auctionator\AuctionatorController;
 use Acme\Panel\Http\Controllers\Boss\BossController;
 use Acme\Panel\Http\Controllers\Character\CharacterController;
+use Acme\Panel\Http\Controllers\Character\CharacterTrajectoryController;
 use Acme\Panel\Http\Controllers\Creature\CreatureController;
 use Acme\Panel\Http\Controllers\HomeController;
 use Acme\Panel\Http\Controllers\Item\ItemController;
@@ -78,6 +79,7 @@ return static function (Router $router): void {
 
         $router->get('/character', [CharacterController::class, 'index']);
         $router->get('/character/view', [CharacterController::class, 'show']);
+        $router->get('/character-trajectory', [CharacterTrajectoryController::class, 'index']);
         $router->get('/character/api/list', [CharacterController::class, 'apiList']);
         $router->get('/character/api/show', [CharacterController::class, 'apiShow']);
 

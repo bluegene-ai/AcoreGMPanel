@@ -20,6 +20,7 @@ return [
     'characters' => [
       'list' => 'Character list and lightweight name resolution reads.',
       'details' => 'Character detail reads including inventory, cooldowns, quests, and mail count.',
+      'trajectory' => 'Read-only character trajectory report: profiles, explored zones, achievements, mails, money/guild bank logs, quests, skills and anti-cheat/teleport evidence.',
       'ban' => 'Character ban and unban actions.',
       'level' => 'Character level changes.',
       'gold' => 'Character gold changes.',
